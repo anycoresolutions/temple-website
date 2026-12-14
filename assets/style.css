@@ -1,0 +1,958 @@
+/* Hallmark · custom · Marigold Press, Evening Aarti, Courtyard */
+/* Each ceremony collection takes its proportions and palette from its original artwork. */
+:root {
+  --ritual-backdrop: rgb(18 17 22 / 72%);
+  --petal: #ffbc39;
+  --petal-shadow: #bf5a23;
+  --ritual-water: #c2e6e7;
+  --lamp-core: #fff2ad;
+  --lamp-glow: #ffc65490;
+  --grain-halo: #ffdc7e;
+
+  --courtyard-paper: #f8f8ee;
+  --courtyard-ink: #183c35;
+  --courtyard-accent: #185547;
+  --courtyard-on-accent: #fffefa;
+  --courtyard-panel: #dce8d5;
+  --courtyard-line: #a8b9a7;
+  --aarti-paper: #14151e;
+  --aarti-ink: #f6eddc;
+  --aarti-accent: #f2cb82;
+  --aarti-on-accent: #251b19;
+  --aarti-panel: #20212b;
+  --aarti-line: #59524c;
+  --aarti-shadow: #101119;
+  --marigold-paper: #fff3d6;
+  --marigold-ink: #491f23;
+  --marigold-accent: #802f24;
+  --marigold-on-accent: #fff2cf;
+  --marigold-panel: #f9e4b9;
+  --marigold-line: #cbab89;
+  --paper: #f8f6f1;
+  --ink: #282720;
+  --accent: #3c4033;
+  --on-accent: #fffefa;
+  --line: #ccc8bd;
+  --panel: #efede5;
+  --body: "Helvetica Neue", Arial, sans-serif;
+  --display: "Baskerville", "Iowan Old Style", Georgia, serif;
+}
+.marigold {
+  --paper: var(--marigold-paper);
+  --ink: var(--marigold-ink);
+  --accent: var(--marigold-accent);
+  --on-accent: var(--marigold-on-accent);
+  --panel: var(--marigold-panel);
+  --line: var(--marigold-line);
+}
+.aarti {
+  --paper: var(--aarti-paper);
+  --ink: var(--aarti-ink);
+  --accent: var(--aarti-accent);
+  --on-accent: var(--aarti-on-accent);
+  --panel: var(--aarti-panel);
+  --line: var(--aarti-line);
+  --shadow: var(--aarti-shadow);
+  color-scheme: dark;
+}
+.courtyard {
+  --paper: var(--courtyard-paper);
+  --ink: var(--courtyard-ink);
+  --accent: var(--courtyard-accent);
+  --on-accent: var(--courtyard-on-accent);
+  --panel: var(--courtyard-panel);
+  --line: var(--courtyard-line);
+  --display: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  font: 1rem/1.55 var(--body);
+  background: var(--paper);
+  color: var(--ink);
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.26em;
+}
+a:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 1.04;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+h1 {
+  font-size: clamp(3.4rem, 6.5vw, 6.7rem);
+  letter-spacing: -0.055em;
+}
+h2 {
+  font-size: clamp(2.3rem, 4.2vw, 4.6rem);
+  letter-spacing: -0.047em;
+}
+h3 {
+  font-size: 1.8rem;
+  letter-spacing: -0.035em;
+}
+header,
+main,
+footer {
+  width: min(91%, 1360px);
+  margin-inline: auto;
+}
+header,
+footer,
+nav,
+.brand,
+.channels,
+.mobile-bar {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--line);
+}
+header a,
+.brand,
+nav a,
+.concept {
+  text-decoration: none;
+}
+.brand {
+  gap: 0.6rem;
+  font: 600 clamp(1.15rem, 2.2vw, 1.65rem) var(--display);
+  letter-spacing: -0.06em;
+}
+.brand svg {
+  width: 1.65em;
+  height: 1.65em;
+}
+nav,
+.channels {
+  gap: clamp(0.8rem, 2.7vw, 2.5rem);
+}
+.gallery main {
+  padding: clamp(2rem, 5vw, 5rem) 0;
+}
+.gallery main > p {
+  margin: 0.7rem 0 2rem;
+  font-size: 1.1rem;
+}
+.concepts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 2vw, 2.1rem);
+}
+.concept {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.concept img {
+  aspect-ratio: 1.28;
+}
+.concept.marigold img {
+  object-position: 50% 63%;
+}
+.concept.aarti img {
+  object-position: 73% center;
+}
+.concept div {
+  padding: clamp(1.2rem, 2.5vw, 2.3rem);
+}
+.concept h2 {
+  font-size: clamp(2rem, 3.4vw, 3.7rem);
+  margin: 0.3rem 0 1.65rem;
+}
+small {
+  font-size: 0.9rem;
+}
+.visit {
+  border-bottom: 1px solid;
+  padding-bottom: 0.2rem;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 6%;
+  margin: 2rem 0;
+}
+.hero-art {
+  height: clamp(340px, 37vw, 530px);
+}
+.marigold .hero-art {
+  order: 2;
+  object-position: center 57%;
+  border: 5px double var(--ink);
+  padding: 0.45rem;
+}
+.hero-copy p {
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  max-width: 44ch;
+  margin: 1.15rem 0 1.6rem;
+}
+.hero-copy .coverage-summary {
+  display: block;
+  margin-bottom: 1.2rem;
+  font-size: 0.95rem;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--accent);
+  font: 600 1rem var(--body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.aarti .hero {
+  position: relative;
+  isolation: isolate;
+  min-height: min(610px, 68svh);
+  padding: clamp(2rem, 5vw, 5rem);
+  margin-top: 1rem;
+  grid-template-columns: minmax(0, 0.62fr);
+}
+.aarti .hero-art {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -2;
+}
+.aarti .hero::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: linear-gradient(90deg, var(--shadow), transparent 95%);
+  z-index: -1;
+}
+.aarti .button {
+  border-radius: 100px;
+}
+.courtyard .hero {
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  background: var(--panel);
+  gap: 0;
+}
+.courtyard .hero-copy {
+  padding: clamp(1.5rem, 3.8vw, 4rem);
+}
+.courtyard .hero-art {
+  height: 100%;
+  max-height: 500px;
+}
+.courtyard h1,
+.courtyard h2,
+.courtyard h3 {
+  font-weight: 650;
+}
+.section {
+  padding: clamp(2.5rem, 5vw, 5rem) 0;
+  border-top: 1px solid var(--line);
+}
+.section > h2 {
+  margin-bottom: 2rem;
+}
+.services {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.8rem;
+}
+.services article {
+  border-top: 2px solid var(--accent);
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.7rem;
+}
+.services article[hidden] {
+  display: none;
+}
+.services article a {
+  margin-top: auto;
+  padding: 0.4rem 0;
+}
+.aarti .services {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.aarti article {
+  padding: 1.3rem 1.6rem;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.courtyard .services {
+  display: block;
+}
+.courtyard article {
+  display: grid;
+  grid-template-columns:
+    clamp(4rem, 8vw, 7rem) minmax(0, 0.85fr) minmax(0, 1fr)
+    auto;
+  grid-template-areas: "art category description action" "art title description action";
+  column-gap: clamp(0.9rem, 2.4vw, 2.5rem);
+  row-gap: 0;
+  align-content: center;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.filter {
+  max-width: 34rem;
+  margin-bottom: 1rem;
+}
+.guide ol {
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.guide li::marker {
+  color: var(--accent);
+}
+.guide li p {
+  margin-top: 0.5rem;
+  max-width: 35ch;
+}
+.enquiry {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: 8%;
+}
+.enquiry > div > p {
+  max-width: 35ch;
+  margin: 1rem 0;
+}
+.channels a {
+  font-weight: 600;
+}
+form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  background: var(--panel);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 550;
+}
+input,
+select {
+  min-width: 0;
+  width: 100%;
+  min-height: 45px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.55rem;
+  font: inherit;
+}
+form label:last-of-type,
+form button,
+.form-note,
+output {
+  grid-column: 1/-1;
+}
+.form-note {
+  font-size: 0.9rem;
+}
+output {
+  white-space: pre-line;
+}
+output:empty {
+  display: none;
+}
+.faq details {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  cursor: pointer;
+  font-size: 1.15rem;
+}
+details p {
+  margin-top: 0.6rem;
+  max-width: 65ch;
+}
+footer {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  margin-bottom: 1.5rem;
+}
+.mobile-bar {
+  display: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 850px) {
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .concepts {
+    gap: 0.8rem;
+  }
+}
+@media (max-width: 680px) {
+  header,
+  main,
+  footer {
+    width: 92%;
+  }
+  header {
+    padding: 0.75rem 0;
+  }
+  nav {
+    font-size: 0.9rem;
+  }
+  nav a:first-child {
+    display: none;
+  }
+  .concepts,
+  .enquiry,
+  .guide ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .concept img {
+    aspect-ratio: 1.9;
+  }
+  .concept h2 {
+    margin-bottom: 0.8rem;
+  }
+  .hero,
+  .courtyard .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+  .marigold .hero-art {
+    height: 250px;
+  }
+  .aarti .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    min-height: 510px;
+    padding: 1.4rem;
+  }
+  .aarti .hero:before {
+    background: linear-gradient(0deg, var(--shadow) 10%, transparent 105%);
+  }
+  .aarti .hero-art {
+    object-position: 70% center;
+  }
+  .courtyard .hero-art {
+    height: 210px;
+  }
+  .courtyard .hero-copy {
+    padding: 0 1.25rem 1.5rem;
+  }
+  .services,
+  .aarti .services {
+    gap: 1rem;
+  }
+  .services h3 {
+    font-size: 1.55rem;
+  }
+  .aarti article {
+    padding: 0.9rem;
+  }
+  .enquiry {
+    gap: 1.5rem;
+  }
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mobile-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    z-index: 5;
+    justify-content: space-evenly;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mobile-bar a {
+    padding: 0.8rem;
+    text-decoration: none;
+  }
+  .site {
+    padding-bottom: 4rem;
+  }
+  footer a {
+    font-size: 0.9rem;
+  }
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+.button:active {
+  transform: translateY(1px);
+}
+button:disabled {
+  color: var(--ink);
+  background: var(--line);
+  cursor: not-allowed;
+}
+
+.ceremony-art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.marigold .ceremony-art {
+  border: 4px double var(--accent);
+  padding: 4px;
+  margin-bottom: 0.35rem;
+}
+.aarti .services article {
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 0.58fr) minmax(0, 1fr);
+  grid-template-areas: "art category" "art title" "art description" "art action";
+  gap: 0.45rem 1.25rem;
+}
+.aarti .ceremony-art,
+.courtyard .ceremony-art {
+  grid-area: art;
+  align-self: center;
+}
+.aarti .services small,
+.courtyard .services small {
+  grid-area: category;
+  align-self: end;
+}
+.aarti .services h3,
+.courtyard .services h3 {
+  grid-area: title;
+  align-self: start;
+}
+.aarti .services p,
+.courtyard .services p {
+  grid-area: description;
+}
+.aarti .services a,
+.courtyard .services a {
+  grid-area: action;
+  align-self: center;
+  margin-top: 0;
+}
+.aarti .ceremony-art {
+  border-radius: 50% 50% 2px 2px;
+}
+.courtyard .ceremony-art {
+  border-radius: 0.4rem;
+}
+
+.step-portrait {
+  float: right;
+  width: clamp(4rem, 7vw, 6.5rem);
+  height: auto;
+  border-radius: 50%;
+  margin: 0 0 0.6rem 0.75rem;
+}
+.guide li {
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+.guide li::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.enquiry-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.enquiry-heading img {
+  width: clamp(3.75rem, 7vw, 6rem);
+  height: auto;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 850px) {
+  .aarti .services {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aarti .services article {
+    grid-template-columns: minmax(0, 0.43fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .courtyard article {
+    grid-template-columns: clamp(4.5rem, 23vw, 7rem) minmax(0, 1fr);
+    grid-template-areas: "art category" "art title" "art description" "art action";
+    row-gap: 0.3rem;
+  }
+  .step-portrait {
+    width: 4.7rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy {
+    animation: ink-arrives 0.52s ease-out;
+  }
+  .marigold .art-in-view {
+    animation: print-settles 0.52s ease-out;
+  }
+  .aarti .art-in-view {
+    animation: ink-arrives 0.8s ease-out;
+  }
+  .courtyard .art-in-view {
+    animation: courtyard-arrives 0.45s ease-out;
+  }
+  .ceremony-art {
+    transition: scale 0.22s ease-out;
+  }
+  @media (hover: hover) {
+    .services article:hover .ceremony-art {
+      scale: 1.02;
+    }
+  }
+}
+@keyframes print-settles {
+  from {
+    transform: translateY(8px) rotate(-1.3deg);
+    opacity: 0.7;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes ink-arrives {
+  from {
+    opacity: 0.58;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes courtyard-arrives {
+  from {
+    transform: translateX(-10px);
+    opacity: 0.7;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.preparation,
+.ritual-figure {
+  margin: 0;
+}
+.preparation {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+}
+.preparation img,
+.faq-intro img {
+  height: auto;
+  aspect-ratio: 1.9;
+  object-fit: cover;
+}
+figcaption {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin-top: 0.6rem;
+}
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.faq-intro img {
+  margin-top: 1.5rem;
+}
+.faq-questions {
+  border-top: 1px solid var(--line);
+}
+.ceremony-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  grid-area: action;
+  margin-top: auto;
+}
+.ceremony-actions button,
+.ritual-toolbar button,
+.replay-scene {
+  font: inherit;
+  color: inherit;
+  line-height: 1.4;
+  background: none;
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+}
+.ceremony-actions button:hover,
+.ritual-toolbar button:hover,
+.replay-scene:hover {
+  background: var(--panel);
+  border-color: var(--accent);
+}
+.ceremony-actions a {
+  font-size: 0.95rem;
+}
+.ritual-dialog {
+  width: min(94%, 58rem);
+  max-width: 100%;
+  max-height: 90svh;
+  overscroll-behavior: contain;
+  padding: 0 clamp(1rem, 2.6vw, 2rem) 2rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.ritual-dialog::backdrop {
+  background: var(--ritual-backdrop);
+}
+html:has(.ritual-dialog[open]) {
+  overflow-y: hidden;
+}
+.ritual-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  background: var(--paper);
+  padding: 0.65rem 0;
+}
+.ritual-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+.ritual-copy h2 {
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+}
+.ritual-copy .occasion {
+  margin: 0.4rem 0 1.5rem;
+}
+.ritual-copy h3 {
+  font-size: 1.35rem;
+  margin: 1.1rem 0 0.3rem;
+}
+.ritual-copy a {
+  margin-top: 1.25rem;
+}
+.ritual-scene {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.ritual-scene img {
+  aspect-ratio: 1;
+  height: auto;
+  display: block;
+}
+.ritual-motion {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ritual-motion i {
+  position: absolute;
+  opacity: 0;
+}
+.replay-scene {
+  margin-top: 0.65rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay-scene {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .moment-petals {
+    width: 3%;
+    height: 2%;
+    border-radius: 80% 10%;
+    background: var(--petal);
+    box-shadow: inset -2px -2px var(--petal-shadow);
+    animation: petal-drift 1.15s ease-in 2;
+  }
+  .moment-water {
+    width: 1.15%;
+    height: 2.4%;
+    background: var(--ritual-water);
+    border-radius: 65% 65% 90% 90%;
+    animation: water-drop 0.8s ease-in 4;
+  }
+  .moment-lamplight,
+  .moment-fire {
+    width: 13%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      var(--lamp-core) 0%,
+      var(--lamp-glow) 25%,
+      transparent 72%
+    );
+    mix-blend-mode: screen;
+    animation: lamp-breath 1.5s ease-in-out 2;
+  }
+  .moment-fire {
+    animation: fire-flickers .85s ease-in-out 4;
+    transform-origin: center bottom;
+    width: 18%;
+  }
+  .moment-grains {
+    width: 18%;
+    aspect-ratio: 1;
+    border: 2px solid var(--grain-halo);
+    border-radius: 50%;
+    animation: grain-ring 0.8s ease-out;
+  }
+}
+@keyframes petal-drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, -2cqw) rotate(-30deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4cqw, 18cqw) rotate(125deg);
+  }
+}
+@keyframes water-drop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.65);
+  }
+  20% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 7cqw) scale(0.8, 1.25);
+  }
+}
+@keyframes lamp-breath {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  55% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+@keyframes grain-ring {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+@media (max-width: 680px) {
+  .faq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .ritual-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ritual-figure {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 0 1rem;
+  }
+  .ritual-scene {
+    grid-row: 1/3;
+  }
+  .ritual-figure figcaption {
+    align-self: end;
+    margin: 0;
+  }
+  .replay-scene {
+    justify-self: start;
+    align-self: start;
+  }
+  .ritual-copy .occasion {
+    margin-bottom: 1rem;
+  }
+}
+
+@keyframes fire-flickers {
+  0%, 100% { opacity: .16; transform: translate(-50%, -50%) scale(.8, .72) }
+  40% { opacity: .93; transform: translate(-50%, -54%) scale(.9, 1.26) rotate(5deg) }
+  75% { opacity: .55; transform: translate(-52%, -50%) scale(1.05,.94) rotate(-4deg) }
+}
