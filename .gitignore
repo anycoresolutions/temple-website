@@ -1,0 +1,13 @@
+node_modules/
+.next
+out
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.DS_Store
+.hallmark/screens
+
+# Raw image-generator output; the site uses the copies in public/images
+outputs/
