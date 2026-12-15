@@ -1,0 +1,228 @@
+/* Hallmark · themes: six user-named directions; every colour and face for the site is declared in the blocks below · see globals.css for the stamp */
+
+/* =====================================================================
+   1. Vrindavan heritage: ivory paper, maroon ink, temple gold.
+      Arch-framed darshan, centred mast, lotus-vine seams, falling petals.
+   ===================================================================== */
+[data-theme="vrindavan"] {
+  --color-paper: oklch(96% 0.014 85); --color-paper-2: oklch(93% 0.022 82); --color-paper-3: oklch(89% 0.03 80);
+  --color-ink: oklch(25% 0.06 22); --color-ink-2: oklch(34% 0.06 25); --color-muted: oklch(47% 0.045 35);
+  --color-rule: oklch(83% 0.04 75);
+  --color-accent: oklch(40% 0.14 22); --color-accent-ink: oklch(97% 0.012 85); --color-focus: oklch(44% 0.2 22);
+  --color-ornament: oklch(62% 0.12 78);
+  --color-field: oklch(29% 0.09 22); --color-field-ink: oklch(94% 0.03 85);
+  --color-head-band: var(--color-field); --color-head-band-ink: var(--color-field-ink);
+  --color-petal-1: oklch(78% 0.12 20); --color-petal-2: oklch(80% 0.14 70);
+  --font-display: var(--ff-tiro), Georgia, serif; --font-body: var(--ff-martel), Georgia, serif;
+  --radius-card: 2px; --radius-btn: 2px; --radius-input: 2px;
+  --leading-display: 1.18;
+}
+[data-theme="vrindavan"] .header-inner { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: ". brand actions" "nav nav nav"; row-gap: 0; padding-top: var(--space-sm); }
+[data-theme="vrindavan"] .brand { flex-direction: column; gap: var(--space-2xs); }
+[data-theme="vrindavan"] .brand-name { font-size: var(--text-xl); }
+[data-theme="vrindavan"] .header-actions { justify-self: end; }
+[data-theme="vrindavan"] .primary-nav { border-top: var(--rule-hair) solid var(--color-rule); width: 100%; margin-top: var(--space-xs); }
+[data-theme="vrindavan"] .nav-list { justify-content: center; }
+@media (max-width: 68rem) {
+  [data-theme="vrindavan"] .header-inner { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand actions"; padding-top: 0; }
+  [data-theme="vrindavan"] .brand { flex-direction: row; }
+  [data-theme="vrindavan"] .brand-name { font-size: var(--text-lg); }
+}
+@media (min-width: 68.01rem) { [data-theme="vrindavan"] { --header-h: 124px; } }
+/* Hero: the deity under a cusped arch, visual on the left */
+@media (min-width: 60.01rem) {
+  .hero-arch .hero-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+  .hero-arch .hero-visual { order: -1; }
+}
+.hero-arch .hero-visual { padding: var(--space-sm); }
+.hero-arch .hero-slot { border-radius: 50% 50% 2px 2px / 32% 32% 2px 2px; }
+.arch-line { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-ornament); stroke-width: 1.5; overflow: visible; }
+.hero-arch { background: radial-gradient(ellipse 60% 70% at 28% 50%, var(--color-paper-2), transparent 70%); }
+[data-theme="vrindavan"] .band { background: var(--color-paper-2); border-block: var(--rule-hair) solid var(--color-rule); }
+[data-theme="vrindavan"] .page-head .page-lead { color: var(--color-field-ink); }
+[data-theme="vrindavan"] .offer, [data-theme="vrindavan"] .festival, [data-theme="vrindavan"] .times > div { border-top-color: color-mix(in oklab, var(--color-ornament) 55%, var(--color-rule)); }
+/* Ambient: petals drifting down through the hero (16s+, pausable) */
+.ambient-petals span { top: -24px; left: calc(var(--i) * 7.1% + 1%); width: 12px; height: 16px; border-radius: 0 80% 0 80%; background: var(--color-petal-1); opacity: 0.55; animation: petal-fall calc(16s + var(--i) * 0.7s) linear calc(var(--i) * -1.9s) infinite; }
+.ambient-petals span:nth-child(3n) { background: var(--color-petal-2); width: 10px; height: 12px; }
+@keyframes petal-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(36px, 50vh, 0) rotate(160deg); }
+  100% { transform: translate3d(-12px, 105vh, 0) rotate(320deg); }
+}
+
+/* =====================================================================
+   2. Shakti / Devi: marigold paper, kumkum red, swaying toran.
+      Medallion darshan ringed in chunri dots, red bands.
+   ===================================================================== */
+[data-theme="shakti"] {
+  --color-paper: oklch(97% 0.022 80); --color-paper-2: oklch(94% 0.045 78); --color-paper-3: oklch(90% 0.06 75);
+  --color-ink: oklch(23% 0.06 30); --color-ink-2: oklch(33% 0.08 30); --color-muted: oklch(46% 0.06 35);
+  --color-rule: oklch(85% 0.06 65);
+  --color-accent: oklch(47% 0.19 28); --color-accent-ink: oklch(98% 0.012 80); --color-focus: oklch(50% 0.21 28);
+  --color-ornament: oklch(70% 0.16 62);
+  --color-field: oklch(40% 0.16 27); --color-field-ink: oklch(97% 0.03 85);
+  --color-head-band: var(--color-field); --color-head-band-ink: var(--color-field-ink);
+  --color-leaf: oklch(52% 0.12 140);
+  --font-display: var(--ff-yatra), Georgia, serif; --font-body: var(--ff-mukta), system-ui, sans-serif;
+  --radius-card: 16px; --radius-btn: 999px; --radius-input: 12px;
+  --leading-display: 1.2;
+}
+[data-theme="shakti"] .site-header { border-bottom: 3px solid var(--color-ornament); }
+.hero-split { padding-top: calc(var(--space-2xl) + 56px); background: linear-gradient(180deg, var(--color-paper-2), var(--color-paper) 70%); }
+.hero-toran { position: absolute; inset: 0 0 auto 0; z-index: 2; color: var(--color-ornament); }
+.hero-toran.ornament svg { width: min(1100px, 100%); height: auto; transform-origin: 50% 0; animation: toran-sway 9s var(--ease-in-out) infinite alternate; }
+.hero-toran .leaf { color: var(--color-leaf); }
+@keyframes toran-sway { from { transform: rotate(-0.6deg); } to { transform: rotate(0.6deg); } }
+.hero-split .hero-visual { padding: var(--space-md); }
+.hero-split .hero-visual::before { content: ""; position: absolute; inset: 0; border: 6px dotted var(--color-ornament); border-radius: 50%; }
+.hero-split .hero-visual::after { content: ""; position: absolute; inset: 9px; border: 1.5px solid var(--color-accent); border-radius: 50%; }
+.hero-split .hero-slot { border-radius: 50%; }
+.hero-split .hero-title { color: var(--color-accent); }
+[data-theme="shakti"] .band { background: var(--color-paper-2); background-image: radial-gradient(circle, color-mix(in oklab, var(--color-ornament) 35%, transparent) 1.5px, transparent 2px); background-size: 22px 22px; }
+[data-theme="shakti"] .offer { padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-top: 4px solid var(--color-accent); border-radius: var(--radius-card); background: var(--color-paper); }
+[data-theme="shakti"] .offer-grid { gap: var(--space-lg); }
+[data-theme="shakti"] .page-head-ornament { color: var(--color-ornament); }
+[data-theme="shakti"] .ornament-toran svg { width: min(640px, 100%); }
+
+/* =====================================================================
+   3. Modern minimal: warm ivory, stone ink, one bronze line.
+      Editorial headline over a wide plate, no ambient loop.
+   ===================================================================== */
+[data-theme="minimal"] {
+  --color-paper: oklch(97.5% 0.005 80); --color-paper-2: oklch(95% 0.007 80); --color-paper-3: oklch(91% 0.009 80);
+  --color-ink: oklch(21% 0.01 60); --color-ink-2: oklch(33% 0.01 60); --color-muted: oklch(48% 0.012 60);
+  --color-rule: oklch(88% 0.009 75);
+  --color-accent: oklch(45% 0.09 62); --color-accent-ink: oklch(98% 0.005 80); --color-focus: oklch(48% 0.18 62);
+  --color-ornament: oklch(60% 0.08 68);
+  --color-field: oklch(23% 0.01 60); --color-field-ink: oklch(95% 0.006 80);
+  --font-display: var(--ff-halant), Georgia, serif; --font-body: var(--ff-hind), system-ui, sans-serif;
+  --weight-display: 600;
+  --radius-card: 0px; --radius-btn: 0px; --radius-input: 0px;
+  --leading-display: 1.08;
+}
+.hero-editorial .hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+.hero-editorial .hero-words { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; column-gap: var(--gap-columns); }
+.hero-editorial .hero-title { grid-column: 1; grid-row: 1 / 4; font-size: clamp(2.75rem, 5.5vw + 1rem, 5.75rem); }
+.hero-editorial .hero-lead { grid-column: 2; grid-row: 1; }
+.hero-editorial .hero-actions { grid-column: 2; grid-row: 2; }
+.hero-editorial .status { grid-column: 2; grid-row: 3; }
+.hero-editorial .hero-visual { width: 100%; justify-self: stretch; }
+@media (max-width: 60rem) {
+  .hero-editorial .hero-words { grid-template-columns: minmax(0, 1fr); }
+  .hero-editorial .hero-words > * { grid-column: 1; grid-row: auto; }
+}
+[data-theme="minimal"] .page-head { border-bottom: var(--rule-hair) solid var(--color-rule); }
+
+/* =====================================================================
+   4. Sandhya aarti (dark): night brown, lamp gold, rising incense.
+      Haloed darshan, live stream first, diyas that flicker.
+   ===================================================================== */
+[data-theme="sandhya"] {
+  --color-paper: oklch(16% 0.025 45); --color-paper-2: oklch(20% 0.03 45); --color-paper-3: oklch(25% 0.035 45);
+  --color-ink: oklch(93% 0.025 80); --color-ink-2: oklch(85% 0.03 75); --color-muted: oklch(71% 0.03 65);
+  --color-rule: oklch(33% 0.035 50);
+  --color-accent: oklch(79% 0.14 72); --color-accent-ink: oklch(18% 0.03 45); --color-focus: oklch(82% 0.18 72);
+  --color-ornament: oklch(77% 0.14 70);
+  --color-field: oklch(22% 0.05 35); --color-field-ink: oklch(93% 0.025 80);
+  --color-glow: oklch(62% 0.16 55);
+  --color-smoke: oklch(80% 0.01 70); --color-footer: oklch(13% 0.02 45);
+  --color-qr-paper: oklch(97% 0.01 80);
+  --color-error: oklch(70% 0.16 27); --color-success: oklch(72% 0.14 150); --color-on-success: oklch(18% 0.03 150);
+  --font-display: var(--ff-amita), Georgia, serif; --font-body: var(--ff-sarala), system-ui, sans-serif;
+  --weight-display: 700;
+  --radius-card: 10px; --radius-btn: 999px; --radius-input: 10px;
+  --leading-display: 1.25;
+  color-scheme: dark;
+}
+[data-theme="sandhya"] .site-header { background: color-mix(in oklab, var(--color-paper) 88%, transparent); }
+.hero-glow { background: radial-gradient(ellipse 55% 75% at 72% 55%, color-mix(in oklab, var(--color-glow) 26%, var(--color-paper)), var(--color-paper) 72%); }
+.hero-glow .hero-visual { padding-bottom: 48px; }
+.hero-glow .hero-slot { border-radius: 999px 999px 24px 24px; border: 1.5px solid color-mix(in oklab, var(--color-ornament) 60%, transparent); }
+.hero-diyas { position: absolute; left: 0; right: 0; bottom: 0; }
+.hero-diyas svg { width: 180px; }
+.hero-diyas .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 2.6s var(--ease-in-out) infinite alternate; }
+.hero-diyas g:nth-child(2) .flame { animation-delay: -0.9s; }
+.hero-diyas g:nth-child(3) .flame { animation-delay: -1.7s; }
+@keyframes flicker { 0% { transform: scale(1, 1); opacity: 1; } 50% { transform: scale(0.92, 1.08); opacity: 0.85; } 100% { transform: scale(1.04, 0.95); opacity: 0.95; } }
+/* Ambient: incense smoke rising (14s+, pausable) */
+.ambient-smoke span { bottom: -120px; left: calc(52% + var(--i) * 7%); width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--color-smoke) 14%, transparent), transparent 70%); filter: blur(8px); animation: smoke-rise calc(14s + var(--i) * 2s) var(--ease-in-out) calc(var(--i) * -3.2s) infinite; }
+@keyframes smoke-rise {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate3d(-60px, -90vh, 0) scale(1.8); opacity: 0; }
+}
+[data-theme="sandhya"] .band { background: var(--color-paper-2); }
+[data-theme="sandhya"] .page-head { background: linear-gradient(180deg, var(--color-field), var(--color-paper)); }
+[data-theme="sandhya"] .site-footer { background: var(--color-footer); color: var(--color-field-ink); }
+[data-theme="sandhya"] .chip[aria-pressed="true"], [data-theme="sandhya"] .segmented input:checked + span { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+
+/* =====================================================================
+   5. Kailash (Shiva): ash paper, slate ink, Neelkanth blue.
+      Darshan beneath a crescent moon, layered peaks, slow snow.
+   ===================================================================== */
+[data-theme="kailash"] {
+  --color-paper: oklch(95.5% 0.006 240); --color-paper-2: oklch(92.5% 0.009 240); --color-paper-3: oklch(88% 0.012 240);
+  --color-ink: oklch(23% 0.025 255); --color-ink-2: oklch(33% 0.03 255); --color-muted: oklch(47% 0.025 250);
+  --color-rule: oklch(84% 0.014 240);
+  --color-accent: oklch(46% 0.12 242); --color-accent-ink: oklch(97% 0.005 240); --color-focus: oklch(50% 0.19 242);
+  --color-ornament: oklch(42% 0.035 250);
+  --color-field: oklch(27% 0.035 255); --color-field-ink: oklch(94% 0.008 240);
+  --color-range-far: oklch(86% 0.016 245); --color-range-near: oklch(77% 0.022 250);
+  --color-moon: oklch(90% 0.04 90); --color-snow: oklch(99% 0.004 240);
+  --font-display: var(--ff-eczar), Georgia, serif; --font-body: var(--ff-martel-sans), system-ui, sans-serif;
+  --weight-display: 600;
+  --radius-card: 6px; --radius-btn: 6px; --radius-input: 6px;
+  --leading-display: 1.12;
+}
+.hero-peak { padding-bottom: calc(var(--space-3xl) + 80px); background: linear-gradient(180deg, var(--color-paper-3), var(--color-paper) 75%); }
+.hero-peak .hero-slot { border-radius: 50% 50% 6px 6px / 38% 38% 6px 6px; border: 1.5px solid var(--color-ornament); }
+.moon { position: absolute; top: -18px; right: -18px; width: 56px; height: 56px; fill: var(--color-moon); z-index: 2; }
+.range { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 140px; z-index: 1; }
+.range-far { fill: var(--color-range-far); }
+.range-near { fill: var(--color-range-near); }
+/* Ambient: slow snow (18s+, pausable) */
+.ambient-snow span { top: -10px; left: calc(var(--i) * 7.2% + 0.5%); width: 5px; height: 5px; border-radius: 50%; background: var(--color-snow); opacity: 0.9; animation: snow-fall calc(18s + var(--i) * 0.9s) linear calc(var(--i) * -2.3s) infinite; }
+.ambient-snow span:nth-child(2n) { width: 3px; height: 3px; }
+@keyframes snow-fall { to { transform: translate3d(20px, 105vh, 0); } }
+[data-theme="kailash"] .page-head { background: linear-gradient(180deg, var(--color-paper-3), var(--color-paper-2)); }
+[data-theme="kailash"] .donate-band { background: var(--color-field); color: var(--color-field-ink); }
+
+/* =====================================================================
+   6. Dravida (South Indian): turmeric paper, kumkum, banana-leaf green, brass.
+      Darshan inside a stepped gopuram, kolam drawn once.
+   ===================================================================== */
+[data-theme="dravida"] {
+  --color-paper: oklch(95.5% 0.03 92); --color-paper-2: oklch(92% 0.045 90); --color-paper-3: oklch(88% 0.06 88);
+  --color-ink: oklch(23% 0.045 40); --color-ink-2: oklch(32% 0.06 35); --color-muted: oklch(45% 0.05 50);
+  --color-rule: oklch(80% 0.06 85);
+  --color-accent: oklch(44% 0.16 25); --color-accent-ink: oklch(97% 0.02 92); --color-focus: oklch(47% 0.2 25);
+  --color-ornament: oklch(62% 0.12 82);
+  --color-field: oklch(37% 0.085 150); --color-field-ink: oklch(96% 0.03 95);
+  --color-head-band: var(--color-field); --color-head-band-ink: var(--color-field-ink);
+  --font-display: var(--ff-khand), system-ui, sans-serif; --font-body: var(--ff-karma), Georgia, serif;
+  --weight-display: 600;
+  --radius-card: 0px; --radius-btn: 0px; --radius-input: 0px;
+  --leading-display: 1.05;
+}
+[data-theme="dravida"] .header-inner { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand actions" "nav nav"; row-gap: 0; }
+[data-theme="dravida"] .primary-nav { justify-self: stretch; margin-inline: calc(-1 * var(--space-sm)); padding-bottom: var(--space-2xs); }
+[data-theme="dravida"] .brand-name { font-size: var(--text-xl); }
+@media (min-width: 68.01rem) { [data-theme="dravida"] { --header-h: 116px; } }
+[data-theme="dravida"] .site-header { border-bottom: 4px double var(--color-ornament); }
+[data-theme="dravida"] .hero-title { font-size: clamp(2.75rem, 5vw + 1rem, 5.5rem); }
+.hero-gopuram { padding-bottom: calc(var(--space-3xl) + var(--space-lg)); }
+.hero-gopuram .hero-visual { padding: var(--space-sm); }
+.hero-gopuram .hero-visual::before { content: ""; position: absolute; inset: 0; background: var(--color-ornament); clip-path: var(--gopuram); }
+.hero-gopuram .hero-slot { clip-path: var(--gopuram); border-radius: 0; }
+.hero-gopuram .hero-visual, .hero-gopuram .hero-slot { --gopuram: polygon(30% 0, 70% 0, 70% 5%, 76% 5%, 76% 11%, 82% 11%, 82% 17%, 88% 17%, 88% 23%, 94% 23%, 94% 29%, 100% 29%, 100% 100%, 0 100%, 0 29%, 6% 29%, 6% 23%, 12% 23%, 12% 17%, 18% 17%, 18% 11%, 24% 11%, 24% 5%, 30% 5%); }
+.hero-kolam { position: absolute; left: 0; right: 0; bottom: var(--space-xl); color: var(--color-accent); }
+.hero-kolam svg { width: min(300px, 70%); }
+.hero-kolam .kolam-line { stroke-dashoffset: 1; animation: kolam-draw 2.4s var(--ease-out) 0.3s forwards; }
+@keyframes kolam-draw { to { stroke-dashoffset: 0; } }
+[data-theme="dravida"] .band { background: var(--color-paper-2); border-block: 3px solid var(--color-ornament); }
+[data-theme="dravida"] .offer { border-top: 3px solid var(--color-accent); }
+[data-theme="dravida"] .festival-day { color: var(--color-field); }
+@media (max-width: 68rem) {
+  [data-theme="dravida"] .header-inner { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand actions"; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-kolam .kolam-line { stroke-dashoffset: 0; } }
